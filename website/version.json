@@ -1,9 +1,23 @@
-﻿{
-  "version": "2.1.0",
-  "releaseDate": "2026-11-23",
+{
+  "version": "2.2.0",
+  "releaseDate": "2026-12-26",
   "fileSize": "~59 MB",
   "downloadUrl": "https://github.com/arbuzykpro/Minecraft-Mod-Loader/releases/download/minecraft/MinecraftModLoader.exe",
   "changelog": [
+    {
+      "version": "2.2.0",
+      "date": "2026-12-26",
+      "items": [
+        "Building installers no longer needs the .NET SDK or anything else installed.",
+        "Fixed the 'dotnet publish failed' error when building.",
+        "Installers are much smaller and keep their download icon every time.",
+        "Fixed the installer not noticing when Legacy Launcher gets installed.",
+        "The installer opens the Legacy Launcher download page again, and never installs into the wrong folder if the launcher is missing.",
+        "You can build an installer without any mods, packs, shaders or configs.",
+        "The builder window no longer freezes while building.",
+        "Fixed the website not loading properly on phones."
+      ]
+    },
     {
       "version": "2.1.0",
       "date": "2026-11-23",

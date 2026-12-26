@@ -14,7 +14,7 @@
     <RootNamespace>MinecraftModLoader</RootNamespace>
     <ApplicationIcon>app.ico</ApplicationIcon>
     <ApplicationManifest>app.manifest</ApplicationManifest>
-    <Version>1.0.0</Version>
+    <Version>2.2.0</Version>
     <Product>Minecraft Mod Loader</Product>
     <AssemblyTitle>Minecraft Mod Loader</AssemblyTitle>
     <Company>Mod Loader</Company>
@@ -32,12 +32,24 @@
   <ItemGroup>
     <ApplicationDefinition Include="App.xaml" />
     <Page Include="MainWindow.xaml" />
-    <!-- Icon generated programmatically in code-behind -->
+    <Resource Include="app.ico" />
   </ItemGroup>
 
   <ItemGroup>
     <Compile Include="App.xaml.cs" />
     <Compile Include="MainWindow.xaml.cs" />
+    <Compile Include="PackageBuilder.cs" />
   </ItemGroup>
+
+  <!-- Build the installer first and pack it inside this app, so building modpacks needs no .NET SDK. -->
+  <Target Name="EmbedInstaller" BeforeTargets="PrepareResourceNames;AssignTargetPaths" Condition="'$(DesignTimeBuild)' != 'true'">
+    <MSBuild Projects="Installer/Installer.csproj" Targets="Restore" Properties="Configuration=$(Configuration);MSBuildRestoreSessionId=$([System.Guid]::NewGuid())" RemoveProperties="RuntimeIdentifier;SelfContained;PublishSingleFile;TargetFramework;OutputPath;PublishDir" />
+    <MSBuild Projects="Installer/Installer.csproj" Targets="Build" Properties="Configuration=$(Configuration)" RemoveProperties="RuntimeIdentifier;SelfContained;PublishSingleFile;TargetFramework;OutputPath;PublishDir">
+      <Output TaskParameter="TargetOutputs" PropertyName="InstallerStubPath" />
+    </MSBuild>
+    <ItemGroup>
+      <EmbeddedResource Include="$(InstallerStubPath)" LogicalName="InstallerStub.exe" />
+    </ItemGroup>
+  </Target>
 
 </Project>
