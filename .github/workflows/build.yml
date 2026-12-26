@@ -1,0 +1,33 @@
+name: Build app
+
+on:
+  push:
+    paths-ignore: ['website/**']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - run: dotnet publish MinecraftModLoader.csproj -c Release -o publish
+      - name: Check that the app opens
+        shell: pwsh
+        run: |
+          $p = Start-Process publish/MinecraftModLoader.exe -PassThru
+          Start-Sleep 15
+          $p.Refresh()
+          if ($p.HasExited) { throw "App closed by itself, exit code $($p.ExitCode)" }
+          Write-Host "Window title: $($p.MainWindowTitle)"
+          Stop-Process -Id $p.Id
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MinecraftModLoader
+          path: publish/MinecraftModLoader.exe
+          if-no-files-found: error
