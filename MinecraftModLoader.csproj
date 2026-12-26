@@ -14,10 +14,7 @@
     <RootNamespace>MinecraftModLoader</RootNamespace>
     <ApplicationIcon>app.ico</ApplicationIcon>
     <ApplicationManifest>app.manifest</ApplicationManifest>
-    <Version>2.2.0</Version>
-    <Product>Minecraft Mod Loader</Product>
     <AssemblyTitle>Minecraft Mod Loader</AssemblyTitle>
-    <Company>Mod Loader</Company>
     <Description>Installs mods, resource packs, shaders and configs for Minecraft.</Description>
     <RuntimeIdentifier>win-x64</RuntimeIdentifier>
     <SelfContained>true</SelfContained>

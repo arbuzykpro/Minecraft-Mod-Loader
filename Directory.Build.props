@@ -1,0 +1,10 @@
+<Project>
+  <!-- Shared by the app and the installer. Code signing needs both to match. -->
+  <PropertyGroup>
+    <Version>2.3.0</Version>
+    <Product>Minecraft Mod Loader</Product>
+    <Company>Minecraft Mod Loader</Company>
+    <Copyright>Copyright (c) 2026 arbuzykpro. MIT License.</Copyright>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+  </PropertyGroup>
+</Project>

@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Minecraft Mod Loader - One-click modpack installer</title>
-  <meta name="description" content="Build a single self-installing file that drops mods, resource packs, shaders and configs into your Minecraft instance. Free, open, no fuss." />
+  <meta name="description" content="Build one zip with an installer that drops mods, resource packs, shaders and configs into your Minecraft instance. Free, open, no fuss." />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -91,12 +91,12 @@
 
   <main class="container">
     <section class="hero">
-      <div class="badge"><span class="badge-dot"></span><span id="versionBadge">v2.2.0</span> &nbsp;|&nbsp; Free and Open Source</div>
+      <div class="badge"><span class="badge-dot"></span><span id="versionBadge">v2.3.0</span> &nbsp;|&nbsp; Free and Open Source</div>
       <h1>
         <span class="line">MINECRAFT</span>
         <span class="line">MOD LOADER<span class="glitch">MOD LOADER</span></span>
       </h1>
-      <p>Pick your launcher, version and content - then build one self-installing file that drops mods, resource packs, shaders and configs straight into the right instance. No manual copying. No guesswork.</p>
+      <p>Pick your launcher, version and content - then build one zip with an installer that drops mods, resource packs, shaders and configs straight into the right instance. No manual copying. No guesswork.</p>
       <div class="hero-actions">
         <a id="downloadBtn" class="btn btn-primary" href="#" download>
           <span class="dl-icon">&#11015;</span> Download for Windows
@@ -141,8 +141,8 @@
         </div>
         <div class="feature reveal tilt">
           <div class="feature-icon">&#9889;</div>
-          <h3>One self-extracting file</h3>
-          <p>Builds a single .exe that extracts and installs everything. No zip wrangling.</p>
+          <h3>One zip to share</h3>
+          <p>Holds the installer and your content. Extract it, open the installer, done.</p>
         </div>
         <div class="feature reveal tilt">
           <div class="feature-icon">&#128737;</div>
@@ -170,7 +170,7 @@
         </div>
         <div class="step reveal">
           <h4>Build</h4>
-          <p>One .exe that installs the launcher, creates the version and drops everything in place.</p>
+          <p>Share the zip. Its installer helps set up the launcher and drops everything in place.</p>
         </div>
       </div>
     </section>
@@ -193,6 +193,14 @@
       </div>
     </section>
 
+    <section id="signing">
+      <h2 class="section-title">CODE SIGNING POLICY</h2>
+      <div class="changelog">
+        <p>Releases are not signed yet. We plan to use SignPath Foundation. Read the <a href="https://github.com/arbuzykpro/Minecraft-Mod-Loader#code-signing-policy" style="color: var(--green-bright)">full code signing and privacy policy</a>.</p>
+        <p>To uninstall, delete the app. To remove a modpack, delete the version folder shown at the end of its install.</p>
+      </div>
+    </section>
+
     <div class="cta reveal">
       <h2>READY TO BUILD?</h2>
       <p>Download the loader, pick your content, ship one file.</p>
@@ -204,7 +212,8 @@
 
   <footer>
     <div class="container">
-      Made with <span class="heart">&hearts;</span> for modders
+      Made with <span class="heart">&hearts;</span> for modders &middot; <a href="https://github.com/arbuzykpro/Minecraft-Mod-Loader" style="color: inherit">Source code (MIT)</a><br>
+      Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.
     </div>
   </footer>
 

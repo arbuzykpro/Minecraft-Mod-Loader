@@ -1,9 +1,18 @@
 {
-  "version": "2.2.0",
+  "version": "2.3.0",
   "releaseDate": "2026-12-26",
   "fileSize": "~59 MB",
   "downloadUrl": "https://github.com/arbuzykpro/Minecraft-Mod-Loader/releases/download/minecraft/MinecraftModLoader.exe",
   "changelog": [
+    {
+      "version": "2.3.0",
+      "date": "2026-12-26",
+      "items": [
+        "Modpacks are now one zip: the installer plus a modpack file. This gets the installer ready for code signing.",
+        "The installer tells you if you forgot to extract the zip, and how to uninstall a modpack.",
+        "The project is now open source under the MIT License, with a code signing and privacy policy."
+      ]
+    },
     {
       "version": "2.2.0",
       "date": "2026-12-26",
