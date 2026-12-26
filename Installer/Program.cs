@@ -10,12 +10,12 @@ using System.Threading;
 namespace MinecraftModLoader.Installer
 {
     /// <summary>
-    /// Runs on the player's PC. The payload is appended to this exe by PackageBuilder:
-    /// [this exe][zip][8-byte zip length][marker]
+    /// Runs on the player's PC and installs the modpack file next to it, which PackageBuilder makes.
+    /// The modpack stays a separate file because adding it to this exe would break its signature.
     /// </summary>
     internal static class Program
     {
-        private const string Marker = "MLPAYLOAD_MARKER_V2";
+        private const string PackName = "modpack.mlpack";
         private const string LauncherUrl = "https://llaun.ch/en";
         private const string Title = "Minecraft Mod Loader";
         private const int WaitSeconds = 300;
@@ -51,7 +51,9 @@ namespace MinecraftModLoader.Installer
                 Directory.CreateDirectory(tempDir);
                 var instanceDir = Install(tempDir);
                 Log("=== Installation complete ===");
-                Show("Installation complete!\n\nInstalled to:\n" + instanceDir + "\n\nA log was saved to your Desktop.", MbIconInfo);
+                Log("To uninstall, delete this folder (including any worlds saved in it): " + instanceDir);
+                Show("Installation complete!\n\nInstalled to:\n" + instanceDir +
+                     "\n\nTo uninstall, delete that folder. A log was saved to your Desktop.", MbIconInfo);
                 return 0;
             }
             catch (Exception ex)
@@ -68,10 +70,7 @@ namespace MinecraftModLoader.Installer
 
         private static string Install(string tempDir)
         {
-            var zipPath = Path.Combine(tempDir, "payload.zip");
-            ExtractPayload(typeof(Program).Assembly.Location, zipPath);
-
-            using (var zip = ZipFile.OpenRead(zipPath))
+            using (var zip = OpenPack())
             {
                 ReadManifest(zip, out var version, out var isCustom);
                 Log("Version: " + version);
@@ -94,41 +93,19 @@ namespace MinecraftModLoader.Installer
             }
         }
 
-        private static void ExtractPayload(string selfPath, string zipPath)
+        private static ZipArchive OpenPack()
         {
-            using (var self = new FileStream(selfPath, FileMode.Open, FileAccess.Read, FileShare.Read))
+            var path = Path.Combine(Path.GetDirectoryName(typeof(Program).Assembly.Location), PackName);
+            if (!File.Exists(path))
+                throw new FileNotFoundException(PackName + " is missing.\n\nIf you opened this from inside the zip, " +
+                    "right-click the zip, choose Extract All, and run the installer from the new folder.");
+            try
             {
-                var footer = new byte[8 + Marker.Length];
-                var footerStart = self.Length - footer.Length;
-                self.Position = Math.Max(0, footerStart);
-                ReadFully(self, footer);
-                var length = BitConverter.ToInt64(footer, 0);
-                if (Encoding.ASCII.GetString(footer, 8, Marker.Length) != Marker || length <= 0 || length > footerStart)
-                    throw new InvalidDataException("This installer is damaged or incomplete. Please download it again.");
-
-                self.Position = footerStart - length;
-                using (var output = File.Create(zipPath))
-                {
-                    var buffer = new byte[81920];
-                    while (length > 0)
-                    {
-                        var read = self.Read(buffer, 0, (int)Math.Min(buffer.Length, length));
-                        if (read == 0) throw new EndOfStreamException("This installer is incomplete. Please download it again.");
-                        output.Write(buffer, 0, read);
-                        length -= read;
-                    }
-                }
+                return ZipFile.OpenRead(path);
             }
-        }
-
-        private static void ReadFully(Stream stream, byte[] buffer)
-        {
-            var offset = 0;
-            while (offset < buffer.Length)
+            catch (InvalidDataException)
             {
-                var read = stream.Read(buffer, offset, buffer.Length - offset);
-                if (read == 0) throw new EndOfStreamException("This installer is incomplete. Please download it again.");
-                offset += read;
+                throw new InvalidDataException(PackName + " is damaged or incomplete. Please download the modpack again.");
             }
         }
 

@@ -2,7 +2,7 @@ name: Build app
 
 on:
   push:
-    paths-ignore: ['website/**']
+    paths-ignore: ['website/**', '**.md']
   workflow_dispatch:
 
 permissions:
@@ -26,6 +26,22 @@ jobs:
           if ($p.HasExited) { throw "App closed by itself, exit code $($p.ExitCode)" }
           Write-Host "Window title: $($p.MainWindowTitle)"
           Stop-Process -Id $p.Id
+      - name: Check that the installer installs a modpack
+        shell: pwsh
+        run: |
+          mkdir pack/mods, test, "$env:APPDATA/.tlauncher/legacy" | Out-Null
+          Set-Content pack/manifest.txt "VERSION=1.21.1 NeoForge`nLAUNCHER_MODE=legacy"
+          Set-Content pack/mods/test.jar test
+          Add-Type -AssemblyName System.IO.Compression.FileSystem
+          [IO.Compression.ZipFile]::CreateFromDirectory("$pwd/pack", "$pwd/test/modpack.mlpack")
+          Copy-Item Installer/bin/Release/net472/InstallerStub.exe test/
+          $p = Start-Process test/InstallerStub.exe -PassThru
+          $mod = "$env:APPDATA/.tlauncher/legacy/Minecraft/game/versions/NeoForge 1.21.1/mods/test.jar"
+          foreach ($i in 1..20) { if (Test-Path $mod) { break }; Start-Sleep 1 }
+          Start-Sleep 1
+          Get-Content "$env:TEMP/MinecraftModLoader_install.log"
+          Stop-Process -Id $p.Id -ErrorAction SilentlyContinue
+          if (-not (Test-Path $mod)) { throw "The mod was not installed" }
       - uses: actions/upload-artifact@v4
         with:
           name: MinecraftModLoader

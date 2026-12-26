@@ -161,13 +161,13 @@ namespace MinecraftModLoader
             var folders = SelectedCategories().ToDictionary(TargetSubfolder, c => _categoryFolders[c]);
 
             // Ask where to save
-            const string fileName = "MinecraftModPackInstaller.exe";
+            const string fileName = "MinecraftModPack.zip";
             var sfd = new SaveFileDialog
             {
-                Title = "Save installer as",
+                Title = "Save modpack as",
                 FileName = fileName,
-                Filter = "Executable (*.exe)|*.exe",
-                DefaultExt = ".exe"
+                Filter = "Zip file (*.zip)|*.zip",
+                DefaultExt = ".zip"
             };
             var destPath = sfd.ShowDialog() == true
                 ? sfd.FileName
@@ -185,8 +185,8 @@ namespace MinecraftModLoader
                         ?? throw new InvalidOperationException("The installer template is missing from this app.");
                     PackageBuilder.Build(stub, version, folders, launcher, destPath, Log);
                 });
-                Log("Installer saved: " + destPath);
-                MessageBox.Show("Installer built successfully:\n" + destPath, "Build complete", MessageBoxButton.OK, MessageBoxImage.Information);
+                Log("Modpack saved: " + destPath);
+                MessageBox.Show("Modpack built:\n" + destPath + "\n\nShare this zip. Tell people to use Extract All before opening the installer.", "Build complete", MessageBoxButton.OK, MessageBoxImage.Information);
             }
             catch (Exception ex)
             {
