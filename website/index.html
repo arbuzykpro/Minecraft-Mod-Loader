@@ -1,0 +1,213 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Minecraft Mod Loader - One-click modpack installer</title>
+  <meta name="description" content="Build a single self-installing file that drops mods, resource packs, shaders and configs into your Minecraft instance. Free, open, no fuss." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" href="favicon.ico" type="image/x-icon" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Loading screen -->
+  <div class="loader" id="loader">
+    <div class="loader-cube">
+      <div class="face front"></div>
+      <div class="face back"></div>
+      <div class="face right"></div>
+      <div class="face left"></div>
+      <div class="face top"></div>
+      <div class="face bottom"></div>
+    </div>
+    <div class="loader-text">LOADING...</div>
+  </div>
+
+  <div class="scroll-progress" id="scrollProgress"></div>
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-dot" id="cursorDot"></div>
+
+  <div class="bg-layer">
+    <div class="bg-image" id="bgImage"></div>
+    <div class="bg-gradient"></div>
+    <div class="bg-grid"></div>
+    <div class="bg-scanline"></div>
+  </div>
+
+  <div class="cube-field" id="cubeField"></div>
+  <div class="particles" id="particles"></div>
+
+  <nav class="nav">
+    <div class="nav-inner">
+      <div class="logo">
+        <svg class="logo-svg" viewBox="0 0 32 32" width="32" height="32">
+          <defs>
+            <linearGradient id="lg1" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#ff006e"/>
+              <stop offset="33%" stop-color="#ffbe0b"/>
+              <stop offset="66%" stop-color="#00f5d4"/>
+              <stop offset="100%" stop-color="#3a86ff"/>
+            </linearGradient>
+            <linearGradient id="lg2" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#5cff7a"/>
+              <stop offset="100%" stop-color="#1f6b2a"/>
+            </linearGradient>
+            <filter id="glow">
+              <feGaussianBlur stdDeviation="1.5" result="blur"/>
+              <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+          </defs>
+          <!-- Background circle -->
+          <circle cx="16" cy="16" r="14" fill="#0a0e14" stroke="url(#lg1)" stroke-width="1.5"/>
+          <!-- Minecraft block -->
+          <rect x="8" y="8" width="16" height="16" rx="2" fill="url(#lg2)" filter="url(#glow)"/>
+          <!-- Block grid lines -->
+          <line x1="16" y1="8" x2="16" y2="24" stroke="rgba(0,0,0,0.4)" stroke-width="1"/>
+          <line x1="8" y1="16" x2="24" y2="16" stroke="rgba(0,0,0,0.4)" stroke-width="1"/>
+          <!-- Download arrow -->
+          <path d="M16 10 L16 18 M12 15 L16 19 L20 15" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" filter="url(#glow)"/>
+          <!-- Bottom bar -->
+          <rect x="10" y="20" width="12" height="2" rx="1" fill="#fff" opacity="0.8"/>
+        </svg>
+        MML
+      </div>
+      <div class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#how">How it works</a>
+        <a href="#changelog">Changelog</a>
+      </div>
+      <div class="hamburger" id="hamburger">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </nav>
+  <div class="mobile-nav" id="mobileNav">
+    <a href="#features" onclick="closeMobileNav()">Features</a>
+    <a href="#how" onclick="closeMobileNav()">How it works</a>
+    <a href="#changelog" onclick="closeMobileNav()">Changelog</a>
+  </div>
+
+  <main class="container">
+    <section class="hero">
+      <div class="badge"><span class="badge-dot"></span><span id="versionBadge">v1.0.0</span> &nbsp;|&nbsp; Free and Open Source</div>
+      <h1>
+        <span class="line">MINECRAFT</span>
+        <span class="line">MOD LOADER<span class="glitch">MOD LOADER</span></span>
+      </h1>
+      <p>Pick your launcher, version and content - then build one self-installing file that drops mods, resource packs, shaders and configs straight into the right instance. No manual copying. No guesswork.</p>
+      <div class="hero-actions">
+        <a id="downloadBtn" class="btn btn-primary" href="#" download>
+          <span class="dl-icon">&#11015;</span> Download for Windows
+        </a>
+        <a class="btn btn-ghost" href="#how">How it works</a>
+      </div>
+      <div class="download-meta">
+        <span id="fileSize">~256 KB</span> &middot; Windows 10/11 x64 &middot; Requires .NET 10 Desktop Runtime
+      </div>
+    </section>
+
+    <div class="stats reveal">
+      <div class="stat tilt"><div class="stat-num">4</div><div class="stat-label">Content types</div></div>
+      <div class="stat tilt"><div class="stat-num">1</div><div class="stat-label">File to share</div></div>
+      <div class="stat tilt"><div class="stat-num">0</div><div class="stat-label">Manual copying</div></div>
+      <div class="stat tilt"><div class="stat-num">&infin;</div><div class="stat-label">Modpacks</div></div>
+    </div>
+
+    <section id="features">
+      <h2 class="section-title">FEATURES</h2>
+      <p class="section-sub">Everything you need to ship a modpack in one click.</p>
+      <div class="features">
+        <div class="feature reveal tilt">
+          <div class="feature-icon">&#127918;</div>
+          <h3>Launcher aware</h3>
+          <p>Legacy Minecraft launcher or any custom installer exe. Runs it and waits before continuing.</p>
+        </div>
+        <div class="feature reveal tilt">
+          <div class="feature-icon">&#128230;</div>
+          <h3>Version profiles</h3>
+          <p>Creates a folder named after your version (e.g. 1.21.1 Forge) and installs content into it.</p>
+        </div>
+        <div class="feature reveal tilt">
+          <div class="feature-icon">&#129513;</div>
+          <h3>Multi-content</h3>
+          <p>Mods, resource packs, shaders and configs - pick any combination, each with its own folder browser.</p>
+        </div>
+        <div class="feature reveal tilt">
+          <div class="feature-icon">&#128269;</div>
+          <h3>Auto-detect</h3>
+          <p>Finds Prism, MultiMC, PolyMC, ATLauncher, CurseForge instances automatically.</p>
+        </div>
+        <div class="feature reveal tilt">
+          <div class="feature-icon">&#9889;</div>
+          <h3>One self-extracting file</h3>
+          <p>Builds a single .exe that extracts and installs everything. No zip wrangling.</p>
+        </div>
+        <div class="feature reveal tilt">
+          <div class="feature-icon">&#128737;</div>
+          <h3>Safe and local</h3>
+          <p>No telemetry, no accounts. Everything runs on your machine.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="how">
+      <h2 class="section-title">HOW IT WORKS</h2>
+      <p class="section-sub">Four steps from empty folder to ready-to-play.</p>
+      <div class="steps">
+        <div class="step reveal">
+          <h4>Choose launcher</h4>
+          <p>Legacy or a custom installer exe you provide.</p>
+        </div>
+        <div class="step reveal">
+          <h4>Pick version</h4>
+          <p>e.g. 1.21.1 Forge. Becomes the instance folder name.</p>
+        </div>
+        <div class="step reveal">
+          <h4>Select content</h4>
+          <p>Tick mods, packs, shaders, configs and browse each folder.</p>
+        </div>
+        <div class="step reveal">
+          <h4>Build</h4>
+          <p>One .exe that installs the launcher, creates the version and drops everything in place.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="changelog">
+      <h2 class="section-title">CHANGELOG</h2>
+      <p class="section-sub">What's new in each release.</p>
+      <div class="changelog" id="changelogBox">
+        <div class="changelog-item">
+          <div class="changelog-head">
+            <span class="changelog-version">v1.0.0</span>
+            <span class="changelog-date">2026-11-20</span>
+          </div>
+          <ul>
+            <li>Initial release.</li>
+            <li>Self-extracting .exe installer with auto-detection of Minecraft instances.</li>
+            <li>Multi-content selection with per-category folder browsers.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <div class="cta reveal">
+      <h2>READY TO BUILD?</h2>
+      <p>Download the loader, pick your content, ship one file.</p>
+      <a id="downloadBtn2" class="btn btn-primary" href="#" download>
+        <span class="dl-icon">&#11015;</span> Download Minecraft Mod Loader
+      </a>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      Made with <span class="heart">&hearts;</span> for modders
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

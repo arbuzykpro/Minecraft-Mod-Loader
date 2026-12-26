@@ -1,0 +1,50 @@
+﻿{
+  "version": "2.1.0",
+  "releaseDate": "2026-11-23",
+  "fileSize": "~59 MB",
+  "downloadUrl": "https://github.com/arbuzykpro/Minecraft-Mod-Loader/releases/download/minecraft/MinecraftModLoader.exe",
+  "changelog": [
+    {
+      "version": "2.1.0",
+      "date": "2026-11-23",
+      "items": [
+        "Fixed installer icon (BitmapCreateOptions corrected).",
+        "Fixed .tlauncher path detection and version folder creation.",
+        "Version folder naming now matches TLauncher (e.g. 'NeoForge 1.21.1').",
+        "Fixed auto-open browser (uses cmd start instead of direct Process.Start).",
+        "Removed Minecraft folder field - fully auto-detected.",
+        "Added custom green block icon to builder and installer.",
+        "Improved legacy launcher detection with registry and shortcut scanning.",
+        "Installer polls for launcher installation (up to 5 minutes).",
+        "MessageBox notifications and Desktop log file for error reporting."
+      ]
+    },
+    {
+      "version": "2.0.0",
+      "date": "2026-11-23",
+      "items": [
+        "Added custom green block icon to the builder app and installer.",
+        "Removed Minecraft folder field - auto-detected by installer.",
+        "Fixed version text visibility in the ComboBox (green on dark).",
+        "TLauncher support: detects .tlauncher folder, creates version folders under game/versions.",
+        "Version folder naming now matches TLauncher convention (e.g. 'NeoForge 1.21.1').",
+        "Installer no longer auto-opens browser (fixes ms-gamingoverlay error in VMs).",
+        "Improved legacy launcher detection with registry and shortcut scanning.",
+        "Installer polls for launcher installation (up to 5 minutes) before continuing.",
+        "Added MessageBox notifications and Desktop log file for better error reporting.",
+        "Rainbow/multicolor themed UI for the builder."
+      ]
+    },
+    {
+      "version": "1.0.0",
+      "date": "2026-11-20",
+      "items": [
+        "Initial release of Minecraft Mod Loader.",
+        "Self-extracting .exe installer with auto-detection of Minecraft instances.",
+        "Multi-content selection: mods, resource packs, shaders and configs.",
+        "Launcher support: Legacy or custom installer exe.",
+        "Version profiles: creates a folder named after the chosen version."
+      ]
+    }
+  ]
+}
